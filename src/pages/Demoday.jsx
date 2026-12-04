@@ -213,8 +213,11 @@ const Demoday = () => {
                                 Passez me voir au kiosque THRIVE, j’aimerais vous parler.
                             </p>
                         )}
-                        <Link to="/" className={`mt-10 inline-block rounded py-3 text-[#004E7A] underline underline-offset-4 ${FOCUS}`}>
-                            Visiter le site de THRIVE
+                        <Link
+                            to="/"
+                            className={`mt-10 flex h-16 w-full items-center justify-center rounded-full bg-[#F9EB50] text-xl font-bold text-[#0F2B3D] shadow-md ${FOCUS}`}
+                        >
+                            Découvrir le site
                         </Link>
                     </div>
                 ) : (
