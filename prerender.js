@@ -24,6 +24,9 @@ const routes = [
     '/appel',
     '/confidentialite',
     '/conditions',
+    // Page d'événement (noindex) : prérendue pour s'afficher vite, volontairement
+    // absente de `dynamicRoutes` pour rester hors du plan du site.
+    '/demoday',
 ];
 
 // index.html contient des balises <meta> statiques (description, Open Graph,

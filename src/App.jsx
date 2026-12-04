@@ -18,6 +18,7 @@ import Appel from './pages/Appel';
 import Accompagnements from './pages/Accompagnements';
 import Confidentialite from './pages/legal/Confidentialite';
 import Conditions from './pages/legal/Conditions';
+import Demoday from './pages/Demoday';
 import { capturerAttribution } from './lib/attribution';
 import { PAGE_INTROUVABLE } from './content/textes';
 import './styles.css';
@@ -126,6 +127,9 @@ const App = () => {
 
                     <Route path="*" element={<PageIntrouvable />} />
                 </Route>
+
+                {/* Page du Démoday : sans menu ni pied de page */}
+                <Route path="/demoday" element={<Demoday />} />
             </Routes>
         </>
     );
