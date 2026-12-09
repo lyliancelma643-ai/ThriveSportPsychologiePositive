@@ -22,6 +22,7 @@ export default defineConfig({
                 '/a-propos',
                 '/partenaires',
                 '/appel',
+                '/cohorte-fondatrice',
                 '/confidentialite',
                 '/conditions'
             ],

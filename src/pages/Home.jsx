@@ -283,6 +283,9 @@ const Home = () => {
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
                     <CtaMaison taille="lg" variante="or" surFonce className="w-full sm:w-auto" />
                     <CtaReserver taille="lg" variante="secondaire" surFonce className="w-full sm:w-auto" />
+                    <Bouton to="/cohorte-fondatrice" taille="lg" variante="secondaire" surFonce className="w-full sm:w-auto">
+                        Cohorte fondatrice, janvier 2027
+                    </Bouton>
                 </div>
                 <p className="mt-6 text-white/80">
                     Une question avant de vous lancer&nbsp;?{' '}

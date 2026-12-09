@@ -16,6 +16,7 @@ const Footer = () => {
         { to: PROGRAMMES.individuel.path, label: PROGRAMMES.individuel.nom },
         { to: PROGRAMMES.complet.path, label: PROGRAMMES.complet.nom },
         { to: '/programmes', label: 'Programmes et prix' },
+        { to: '/cohorte-fondatrice', label: 'Cohorte fondatrice, janvier 2027' },
     ];
     const thrive = [
         { to: '/methode', label: 'La méthode' },

@@ -19,6 +19,7 @@ import Accompagnements from './pages/Accompagnements';
 import Confidentialite from './pages/legal/Confidentialite';
 import Conditions from './pages/legal/Conditions';
 import Demoday from './pages/Demoday';
+import CohorteFondatrice from './pages/CohorteFondatrice';
 import { capturerAttribution } from './lib/attribution';
 import { PAGE_INTROUVABLE } from './content/textes';
 import './styles.css';
@@ -109,6 +110,7 @@ const App = () => {
                     <Route path="/a-propos" element={<About />} />
                     <Route path="/partenaires" element={<Partenaires />} />
                     <Route path="/appel" element={<Appel />} />
+                    <Route path="/cohorte-fondatrice" element={<CohorteFondatrice />} />
                     <Route path="/confidentialite" element={<Confidentialite />} />
                     <Route path="/conditions" element={<Conditions />} />
 
