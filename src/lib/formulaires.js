@@ -110,3 +110,72 @@ export async function envoyerDemande({
     }
     return { ok: true };
 }
+
+// ── Cohorte fondatrice (type « cohorte ») ────────────────────────────────────
+// Quatre éléments seulement : prénom, courriel, téléphone, consentement.
+// Aucune donnée sur l'enfant, aucun message libre, aucune plage (Loi 25 / LCAP).
+// Version du texte de la case : à changer (v2…) si le libellé change.
+export const CONSENTEMENT_COHORTE_VERSION = 'recontact-v1';
+
+/** « 514 555-1234 », « (514) 555-1234 », « +1 514 555 1234 » → « 514-555-1234 » (ou null si invalide). */
+export function normaliserTelephone(brut) {
+    let chiffres = texte(brut).replace(/\D/g, '');
+    if (chiffres.length === 11 && chiffres.startsWith('1')) chiffres = chiffres.slice(1);
+    if (chiffres.length !== 10) return null;
+    return `${chiffres.slice(0, 3)}-${chiffres.slice(3, 6)}-${chiffres.slice(6)}`;
+}
+
+/** Valide un champ du formulaire cohorte. Renvoie le message d'erreur, ou '' si valide. */
+export function validerChampCohorte(nom, valeurs = {}) {
+    const E = FORMULAIRES.cohorte.erreurs;
+    if (nom === 'prenom') {
+        const n = texte(valeurs.prenom).length;
+        return n < 2 || n > 50 ? E.prenom : '';
+    }
+    if (nom === 'email') return EMAIL_RE.test(texte(valeurs.email)) ? '' : E.email;
+    if (nom === 'telephone') return normaliserTelephone(valeurs.telephone) ? '' : E.telephone;
+    if (nom === 'consentement') return valeurs.consentement === true ? '' : E.consentement;
+    return '';
+}
+
+export function validerCohorte(valeurs = {}) {
+    const erreurs = {};
+    ['prenom', 'email', 'telephone', 'consentement'].forEach((nom) => {
+        const e = validerChampCohorte(nom, valeurs);
+        if (e) erreurs[nom] = e;
+    });
+    return erreurs;
+}
+
+/**
+ * Dépose une demande de la cohorte fondatrice dans public.waitlist.
+ * pack et call_preference restent NULL ; jamais de child_* ni age_group.
+ * notes : « type=cohorte-fondatrice; consentement=recontact-v1; code=…; utm=… ».
+ */
+export async function envoyerCohorte({ prenom, email, telephone, consentement } = {}) {
+    // Sans consentement coché, rien n'est envoyé (la politique RLS l'exige aussi).
+    if (consentement !== true) return { ok: false, error: new Error('consentement') };
+    const tel = normaliserTelephone(telephone);
+    if (!tel) return { ok: false, error: new Error('telephone') };
+
+    const attribution = lireAttribution();
+    const notes = [`type=cohorte-fondatrice`, `consentement=${CONSENTEMENT_COHORTE_VERSION}`];
+    if (uneLigne(attribution.code)) notes.push(`code=${uneLigne(attribution.code)}`);
+    const utm = [attribution.utm_source, attribution.utm_medium, attribution.utm_campaign];
+    if (utm.some(Boolean)) notes.push(`utm=${utm.map((u) => uneLigne(u) || '-').join('/')}`);
+
+    const { error } = await supabase.from('waitlist').insert({
+        first_name: texte(prenom),
+        email: texte(email).toLowerCase(),
+        phone: tel,
+        source: normalizeSource(attribution.source || attribution.utm_source),
+        pack: null,
+        call_preference: null,
+        notes: notes.join('; '),
+        consent: true,
+    });
+
+    // 23505 = courriel déjà inscrit : on affiche la confirmation normale.
+    if (error && error.code !== '23505') return { ok: false, error };
+    return { ok: true };
+}

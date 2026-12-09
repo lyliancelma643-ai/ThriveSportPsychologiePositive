@@ -9,22 +9,14 @@ import SEO from '../components/seo/SEO';
 import Bouton from '../components/shared/Bouton';
 import FormulaireDemande from '../components/shared/FormulaireDemande';
 import Faq from '../components/shared/Faq';
-import { ACCUEIL } from '../content/textes';
+import { ACCUEIL, FORMULAIRES } from '../content/textes';
 import { APPEL, GARANTIE, MAISON, PROGRAMMES, formatPrix, prixGroupe } from '../data/offre';
 import photoFondateur from '../assets/lylian-celma.webp';
 import schemaAvantApres from '../assets/cohorte-avant-apres.jpg';
 
 const G = PROGRAMMES.groupe;
 const PRIX = prixGroupe();
-const LIBELLE_APPEL = 'Réserver votre place !';
-const PLACES_TOTAL = 10;
-const PLAGES = [
-    { value: 'sam-9h', label: 'Samedi 9 h' },
-    { value: 'sam-10h10', label: 'Samedi 10 h 10' },
-    { value: 'lun-16h15', label: 'Lundi 16 h 15' },
-    { value: 'peu-importe', label: 'Peu importe' },
-];
-
+const PLACES_TOTAL = 12; // 3 groupes de 4 enfants
 // Lieu des séances. [À CONFIRMER] : offre.js précise de ne nommer un centre qu'avec
 // une entente écrite. Adresse fournie par Lylian pour cette page (déc. 2026).
 const LIEU = { nom: 'Centre Saint-Denis', adresse: '5115, rue Rivard, Montréal' };
@@ -91,17 +83,10 @@ const CohorteFondatrice = () => (
                 {/* Formulaire : en haut sur téléphone, colonne fixe à gauche sur ordinateur */}
                 <aside id="reserver" className="scroll-mt-24 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto rounded-[2rem]">
                     <FormulaireDemande
-                        type="appel"
-                        interets={[{ value: 'groupe', label: 'THRIVE Groupe' }]}
-                        champs={['telephone']}
-                        plages={PLAGES}
-                        titre={LIBELLE_APPEL}
-                        texte={`Seulement ${PLACES_TOTAL} places ! On commence par un appel gratuit de ${APPEL.duree}, sans engagement.`}
-                        boutonLabel={LIBELLE_APPEL}
-                        confirmation={{
-                            titre: 'C’est noté. Je vous écris très bientôt.',
-                            texte: 'Je vous contacte pour fixer l’appel de 15 minutes et confirmer votre plage.',
-                        }}
+                        type="cohorte"
+                        titre={FORMULAIRES.cohorte.titre}
+                        texte={`Seulement ${PLACES_TOTAL} places ! On commence par un appel gratuit de ${APPEL.duree}, sans engagement.`}
+                        boutonLabel={FORMULAIRES.cohorte.envoyer}
                         className="!p-6 sm:!p-7"
                     />
                 </aside>
