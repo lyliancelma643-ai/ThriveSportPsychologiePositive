@@ -14,6 +14,7 @@ import { FORMULAIRES } from '../../content/textes';
 //  titre, texte  en-tête facultatif
 //  boutonLabel   libellé du bouton d'envoi (défaut FORMULAIRES.envoyer)
 //  confirmation  { titre, texte } affiché après l'envoi
+//  plages        [{value,label}] : plage horaire précise (obligatoire) ; le libellé va dans notes
 //  id            ancre éventuelle (ex. « acces »)
 //  className
 // - Le téléphone est obligatoire sauf pour 'maison-beta' (alors facultatif).
@@ -48,6 +49,7 @@ const FormulaireDemande = ({
     boutonLabel,
     confirmation,
     interets = FORMULAIRES.interets, // options proposées pour « Ce qui vous intéresse »
+    plages = null,
     id,
     className = '',
 }) => {
@@ -69,6 +71,7 @@ const FormulaireDemande = ({
         telephone: '',
         interet: interetInitial,
         moment: '',
+        plage: '',
         organisation: '',
         message: '',
         consentement: false,
@@ -114,6 +117,7 @@ const FormulaireDemande = ({
             organisationRequise: veut('organisation') && type === 'partenaire',
             consentementRequis: true,
         });
+        if (plages && !valeurs.plage) err.plage = 'Choisissez une plage horaire.';
         // Seuls les champs affichés comptent.
         if (!telephoneAffiche) delete err.telephone;
         setErreurs(err);
@@ -124,15 +128,16 @@ const FormulaireDemande = ({
         }
 
         setEtat('envoi');
+        const plage = plages?.find((p) => p.value === valeurs.plage);
         const { ok } = await envoyerDemande({
             type,
             prenom: valeurs.prenom,
             email: valeurs.email,
             telephone: telephoneAffiche ? valeurs.telephone : '',
             interet: veut('interet') || type === 'maison-beta' ? valeurs.interet : '',
-            moment: veut('moment') ? valeurs.moment : '',
+            moment: plage ? '' : veut('moment') ? valeurs.moment : '',
             organisation: veut('organisation') ? valeurs.organisation : '',
-            message: veut('message') ? valeurs.message : '',
+            message: plage ? `plage : ${plage.label}` : veut('message') ? valeurs.message : '',
         });
         setEtat(ok ? 'ok' : 'echec');
     };
@@ -206,6 +211,19 @@ const FormulaireDemande = ({
                         <select {...attrs('interet')}>
                             <option value="">{L.choisir}</option>
                             {interets.map((o) => (
+                                <option key={o.value} value={o.value}>
+                                    {o.label}
+                                </option>
+                            ))}
+                        </select>
+                    </Champ>
+                )}
+
+                {plages && (
+                    <Champ uid={uid} nom="plage" label="Plage préférée pour les ateliers" erreur={erreurs.plage}>
+                        <select {...attrs('plage')}>
+                            <option value="">{L.choisir}</option>
+                            {plages.map((o) => (
                                 <option key={o.value} value={o.value}>
                                     {o.label}
                                 </option>

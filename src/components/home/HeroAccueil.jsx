@@ -4,6 +4,7 @@ import { decembreGratuitActif } from '../../data/offre';
 import { Waves } from '../ui/Waves';
 import CtaMaison from '../shared/CtaMaison';
 import CtaReserver from '../shared/CtaReserver';
+import Bouton from '../shared/Bouton';
 import photoTerrain from '../../assets/coach-terrain.webp';
 import CadreTelephone from './CadreTelephone';
 import ecranMaison from '../../assets/app/ecran-maison.webp';
@@ -30,6 +31,9 @@ const HeroAccueil = () => {
                         <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
                             <CtaMaison taille="lg" className="w-full sm:w-auto" />
                             <CtaReserver taille="lg" variante="secondaire" className="w-full sm:w-auto" />
+                            <Bouton to="/cohorte-fondatrice" taille="lg" variante="secondaire" className="w-full sm:w-auto">
+                                Cohorte fondatrice
+                            </Bouton>
                         </div>
                         {decembreGratuitActif() && (
                             <p className="mt-4 text-sm font-semibold text-[#8A6A2F]">{h.note}</p>

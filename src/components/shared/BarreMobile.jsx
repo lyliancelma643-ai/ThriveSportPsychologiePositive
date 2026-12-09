@@ -8,7 +8,7 @@ import { CTA, NAV } from '../../content/textes';
 // Masquée sur /appel. Le gabarit (App.jsx) ajoute pb-20 md:pb-0 pour que le pied de page reste visible.
 const BarreMobile = () => {
     const { pathname } = useLocation();
-    if (pathname.replace(/\/$/, '') === '/appel') return null;
+    if (['/appel', '/cohorte-fondatrice'].includes(pathname.replace(/\/$/, ''))) return null;
 
     return (
         <div
