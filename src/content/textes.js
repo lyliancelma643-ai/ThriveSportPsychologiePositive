@@ -526,6 +526,26 @@ export const FORMULAIRES = {
         message: 'Message (facultatif)',
         choisir: 'Choisir…',
     },
+    // Formulaire de la cohorte fondatrice (type « cohorte ») : 4 éléments, rien sur l’enfant.
+    // Espaces insécables avant ? ! : ; » et après « (typographie française).
+    cohorte: {
+        titre: 'Réserver votre place !',
+        labels: { prenom: 'Votre prénom', email: 'Votre courriel', telephone: 'Votre téléphone' },
+        // Version du texte : recontact-v1 (voir CONSENTEMENT_COHORTE_VERSION dans lib/formulaires.js).
+        consentement:
+            'J’accepte que THRIVE Sport Positive inc. me recontacte par téléphone ou par courriel au sujet de la cohorte fondatrice.',
+        infoAvant:
+            'Vos coordonnées servent uniquement à vous rappeler au sujet de la cohorte fondatrice. Elles ne sont ni vendues ni partagées. Vous pouvez demander leur retrait à tout moment :',
+        envoyer: 'Réserver votre place !',
+        envoiEnCours: 'Envoi…',
+        erreurs: {
+            prenom: 'Indiquez votre prénom (2 à 50 caractères).',
+            email: 'Cette adresse courriel ne semble pas valide.',
+            telephone: 'Indiquez un numéro à 10 chiffres, par exemple 514 555-1234.',
+            consentement: 'Cochez cette case pour qu’on puisse vous rappeler.',
+        },
+        succes: (prenom) => `Merci${prenom ? ', ' + prenom : ''}. Lylian vous rappelle dans la semaine.`,
+    },
     envoyer: 'Envoyer',
     envoiEnCours: 'Envoi en cours…',
     erreurs: {
