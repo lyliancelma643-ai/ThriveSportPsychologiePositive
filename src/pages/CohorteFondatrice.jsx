@@ -1,4 +1,4 @@
-// Page « Cohorte fondatrice » (janvier 2027), pour les parents d'enfants de 8 à 11 ans.
+// Page « Cohorte fondatrice » (départ le 30 janvier 2027), pour les parents d'enfants de 8 à 11 ans.
 // Mise en page : formulaire fixe à gauche (en haut sur téléphone), contexte qui défile à droite.
 // Prix, nombre de séances et d'enfants : lus dans src/data/offre.js (PROGRAMMES.groupe).
 // AUCUNE donnée sur l'enfant n'est demandée ici : la prise de rendez-vous passe par /appel (Loi 25).
@@ -16,15 +16,16 @@ import schemaAvantApres from '../assets/cohorte-avant-apres.jpg';
 
 const G = PROGRAMMES.groupe;
 const PRIX = prixGroupe();
-const PLACES_TOTAL = 12; // 3 groupes de 4 enfants
+const GROUPES = 2;
+const PLACES_TOTAL = GROUPES * G.enfantsMax; // 8 places
 // Lieu des séances. [À CONFIRMER] : offre.js précise de ne nommer un centre qu'avec
 // une entente écrite. Adresse fournie par Lylian pour cette page (déc. 2026).
 const LIEU = { nom: 'Centre Saint-Denis', adresse: '5115, rue Rivard, Montréal' };
 
 const SEO_PAGE = {
-    title: 'Cohorte fondatrice THRIVE — 13 ateliers sportifs, janvier 2027',
+    title: 'Cohorte fondatrice THRIVE — 13 ateliers sportifs dès le 30 janvier 2027',
     description:
-        'Parents d’enfants de 8 à 11 ans qui lâchent quand c’est dur ou restent à l’écart : 13 ateliers sportifs en petit groupe à Montréal, dès janvier 2027.',
+        'Parents d’enfants de 8 à 11 ans qui lâchent quand c’est dur ou restent à l’écart : 13 ateliers sportifs en petit groupe à Montréal, dès le samedi 30 janvier 2027.',
 };
 
 const PORTRAITS = [
@@ -47,10 +48,10 @@ const ETAPES = [
 ];
 
 const PRATIQUE = [
-    { icone: CalendarDays, titre: 'Horaires', texte: 'Samedi 9 h ou 10 h 10 · lundi 16 h 15. Vous choisissez une plage.' },
+    { icone: CalendarDays, titre: 'Horaires', texte: 'Samedi 9 h ou 10 h 10. Vous choisissez une plage.' },
     { icone: MapPin, titre: 'Lieu', texte: `${LIEU.nom}, ${LIEU.adresse}` },
-    { icone: Users, titre: 'Encadrement', texte: `2 adultes pour ${G.enfantsMax} enfants` },
-    { icone: Clock, titre: 'Début', texte: 'Janvier 2027' },
+    { icone: Users, titre: 'Encadrement', texte: `${GROUPES} groupes de ${G.enfantsMax} enfants, 2 adultes par groupe` },
+    { icone: Clock, titre: 'Début', texte: 'Samedi 30 janvier 2027' },
 ];
 
 const FAQ = [
@@ -85,7 +86,7 @@ const CohorteFondatrice = () => (
                     <FormulaireDemande
                         type="cohorte"
                         titre={FORMULAIRES.cohorte.titre}
-                        texte={`Seulement ${PLACES_TOTAL} places ! On commence par un appel gratuit de ${APPEL.duree}, sans engagement.`}
+                        texte={`${PLACES_TOTAL} places : ${GROUPES} groupes de ${G.enfantsMax} enfants, 2 adultes par groupe. On commence par un appel gratuit de ${APPEL.duree}, sans engagement.`}
                         boutonLabel={FORMULAIRES.cohorte.envoyer}
                         className="!p-6 sm:!p-7"
                     />
@@ -96,14 +97,26 @@ const CohorteFondatrice = () => (
                     <header>
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6F7A5A] mb-3">Places limitées</p>
                         <h1 className="text-4xl sm:text-5xl font-serif font-bold text-[#1B263B] leading-tight">
-                            Cohorte fondatrice — janvier 2027
+                            Cohorte fondatrice — 30 janvier 2027
                         </h1>
                         <p className="mt-4 text-xl text-gray-700 leading-relaxed">
                             Pour les parents d’enfants de 8 à 11 ans qui lâchent quand c’est dur, ou qui restent à l’écart.
                         </p>
                     </header>
 
-                    <figure className="-mt-6">
+                    <section aria-labelledby="atelier-parents" className="-mt-6 bg-white rounded-[2rem] p-6 sm:p-7 border-2 border-[#C5A059] shadow-sm">
+                        <h2 id="atelier-parents" className="text-xl sm:text-2xl font-serif font-bold text-[#1B263B] leading-snug">
+                            Atelier gratuit pour les parents, en visio, le lundi 28 décembre à 12 h (heure de Montréal), 45 minutes.
+                        </h2>
+                        <p className="mt-2 text-lg text-gray-700 leading-relaxed">
+                            Quand votre enfant lâche dès que c’est difficile : quoi dire, quoi faire.
+                        </p>
+                        <Bouton to="/atelier" className="mt-5 w-full sm:w-auto" icone={<ArrowRight size={18} aria-hidden="true" />}>
+                            Réserver ma place à l’atelier
+                        </Bouton>
+                    </section>
+
+                    <figure>
                         <img
                             src={schemaAvantApres}
                             alt="Schéma en deux scènes : à gauche, un enfant seul, la tête baissée, à l’écart d’un groupe qui joue ; à droite, le même enfant au sommet d’un petit escalier, entouré du groupe, qui se tape dans la main."

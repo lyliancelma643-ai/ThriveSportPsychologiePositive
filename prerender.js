@@ -23,6 +23,7 @@ const routes = [
     '/partenaires',
     '/appel',
     '/cohorte-fondatrice',
+    '/atelier',
     '/confidentialite',
     '/conditions',
     // Page d'événement (noindex) : prérendue pour s'afficher vite, volontairement

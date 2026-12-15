@@ -546,6 +546,37 @@ export const FORMULAIRES = {
         },
         succes: (prenom) => `Merci${prenom ? ', ' + prenom : ''}. Lylian vous rappelle dans la semaine.`,
     },
+    // Formulaire de l’atelier parents du 28 décembre (type « atelier ») : rien sur l’enfant.
+    atelier: {
+        titre: 'Réserver ma place',
+        labels: { prenom: 'Votre prénom', email: 'Votre courriel', telephone: 'Votre téléphone' },
+        // Version du texte : recontact-atelier-v1 (voir lib/formulaires.js).
+        consentement:
+            'J’accepte que THRIVE Sport Positive inc. me recontacte par téléphone ou par courriel au sujet de l’atelier et de la cohorte fondatrice.',
+        infoAvant:
+            'Vos coordonnées servent uniquement à vous contacter au sujet de l’atelier et de la cohorte fondatrice. Elles ne sont ni vendues ni partagées. Vous pouvez demander leur retrait à tout moment :',
+        connu: {
+            label: 'Comment avez-vous entendu parler de THRIVE ? (facultatif)',
+            options: [
+                { value: 'linkedin', label: 'LinkedIn' },
+                { value: 'facebook', label: 'Facebook' },
+                { value: 'instagram', label: 'Instagram' },
+                { value: 'proche', label: 'Un proche ou un autre parent' },
+                { value: 'ecole-organisme', label: 'Une école ou un organisme' },
+                { value: 'recherche', label: 'Une recherche sur Internet' },
+                { value: 'autre', label: 'Autre' },
+            ],
+        },
+        envoyer: 'Réserver ma place à l’atelier',
+        envoiEnCours: 'Envoi…',
+        erreurs: {
+            prenom: 'Indiquez votre prénom (2 à 50 caractères).',
+            email: 'Cette adresse courriel ne semble pas valide.',
+            telephone: 'Indiquez un numéro à 10 chiffres, par exemple 514 555-1234.',
+            consentement: 'Cochez cette case pour réserver votre place.',
+        },
+        succes: () => 'C’est noté. Le lien de la visio vous sera envoyé avant le 28 décembre.',
+    },
     envoyer: 'Envoyer',
     envoiEnCours: 'Envoi en cours…',
     erreurs: {

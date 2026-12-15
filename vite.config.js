@@ -23,6 +23,7 @@ export default defineConfig({
                 '/partenaires',
                 '/appel',
                 '/cohorte-fondatrice',
+                '/atelier',
                 '/confidentialite',
                 '/conditions'
             ],

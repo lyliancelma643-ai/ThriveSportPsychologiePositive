@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Bouton from './Bouton';
 import {
+    envoyerAtelier,
     envoyerCohorte,
     envoyerDemande,
     validerChampCohorte,
@@ -16,6 +17,7 @@ import { ENTREPRISE } from '../../data/offre';
 // Props
 //  type          'appel' | 'reservation' | 'maison-beta' | 'partenaire' (enregistré dans notes)
 //                'cohorte' : formulaire à 4 éléments (prénom, courriel, téléphone, consentement), voir FORMULAIRES.cohorte
+//                'atelier' : même formulaire court, plus une liste facultative, voir FORMULAIRES.atelier
 //  interets      liste d'options {value,label} (défaut : FORMULAIRES.interets)
 //  champs        liste parmi : 'prenom','email','telephone','interet','moment','organisation','message'
 //                (prenom et email sont toujours affichés)
@@ -61,9 +63,11 @@ const FormulaireDemande = ({
 }) => {
     const uid = useId();
     const { search } = useLocation();
-    const cohorte = type === 'cohorte';
+    // « court » : cohorte et atelier, mêmes champs et mêmes règles ; textes selon le type.
+    const court = type === 'cohorte' || type === 'atelier';
+    const F = court ? FORMULAIRES[type] : null;
     const L = FORMULAIRES.champs;
-    const veut = (c) => c === 'prenom' || c === 'email' || (cohorte ? c === 'telephone' : champs.includes(c));
+    const veut = (c) => c === 'prenom' || c === 'email' || (court ? c === 'telephone' : champs.includes(c));
 
     const programmeUrl = new URLSearchParams(search).get('programme');
     const interetInitial = PROGRAMMES_URL.includes(programmeUrl)
@@ -80,6 +84,7 @@ const FormulaireDemande = ({
         moment: '',
         organisation: '',
         message: '',
+        connu: '',
         consentement: false,
         site: '', // leurre anti-robots : doit rester vide
     });
@@ -110,8 +115,8 @@ const FormulaireDemande = ({
 
     // Cohorte : on valide à la sortie du champ (pas à chaque frappe).
     const auSortir = (nom) => () => {
-        if (!cohorte) return;
-        setErreurs((prev) => ({ ...prev, [nom]: validerChampCohorte(nom, valeurs) || undefined }));
+        if (!court) return;
+        setErreurs((prev) => ({ ...prev, [nom]: validerChampCohorte(nom, valeurs, type) || undefined }));
     };
 
     const soumettre = async (e) => {
@@ -124,15 +129,15 @@ const FormulaireDemande = ({
             return;
         }
 
-        if (cohorte) {
-            const errC = validerCohorte(valeurs);
+        if (court) {
+            const errC = validerCohorte(valeurs, type);
             setErreurs(errC);
             if (Object.keys(errC).length) {
                 document.getElementById(`${uid}-${Object.keys(errC)[0]}`)?.focus();
                 return;
             }
             setEtat('envoi');
-            const { ok } = await envoyerCohorte(valeurs);
+            const { ok } = await (type === 'atelier' ? envoyerAtelier : envoyerCohorte)(valeurs);
             setEtat(ok ? 'ok' : 'echec');
             return;
         }
@@ -174,9 +179,9 @@ const FormulaireDemande = ({
                         tabIndex={-1}
                         className="text-2xl font-serif font-bold text-[#1B263B] focus:outline-none"
                     >
-                        {cohorte ? FORMULAIRES.cohorte.succes(valeurs.prenom.trim()) : confirmation?.titre}
+                        {court ? F.succes(valeurs.prenom.trim()) : confirmation?.titre}
                     </h3>
-                    {!cohorte && confirmation?.texte && <p className="mt-3 text-gray-600 leading-relaxed">{confirmation.texte}</p>}
+                    {!court && confirmation?.texte && <p className="mt-3 text-gray-600 leading-relaxed">{confirmation.texte}</p>}
                 </div>
             </div>
         );
@@ -187,7 +192,7 @@ const FormulaireDemande = ({
         name: nom,
         value: valeurs[nom],
         onChange: maj(nom),
-        onBlur: cohorte ? auSortir(nom) : undefined,
+        onBlur: court ? auSortir(nom) : undefined,
         'aria-invalid': erreurs[nom] ? 'true' : undefined,
         'aria-describedby': erreurs[nom] ? `${uid}-${nom}-err` : undefined,
         className: `${champBase} ${erreurs[nom] ? 'border-[#B42318]' : 'border-gray-300'}`,
@@ -198,23 +203,23 @@ const FormulaireDemande = ({
             id={id}
             onSubmit={soumettre}
             noValidate
-            autoComplete={cohorte ? 'on' : undefined}
+            autoComplete={court ? 'on' : undefined}
             className={`bg-white rounded-[2rem] border border-gray-100 shadow-lg p-7 sm:p-10 scroll-mt-24 ${className}`}
         >
             {titre && <h3 className="text-2xl font-serif font-bold text-[#1B263B]">{titre}</h3>}
             {texte && <p className="mt-2 text-gray-600 leading-relaxed">{texte}</p>}
 
             <div className={`space-y-5 ${titre || texte ? 'mt-6' : ''}`}>
-                <Champ uid={uid} nom="prenom" label={cohorte ? FORMULAIRES.cohorte.labels.prenom : L.prenom} erreur={erreurs.prenom}>
-                    <input type="text" autoComplete="given-name" required minLength={cohorte ? 2 : undefined} maxLength={cohorte ? 50 : undefined} {...attrs('prenom')} />
+                <Champ uid={uid} nom="prenom" label={court ? F.labels.prenom : L.prenom} erreur={erreurs.prenom}>
+                    <input type="text" autoComplete="given-name" required minLength={court ? 2 : undefined} maxLength={court ? 50 : undefined} {...attrs('prenom')} />
                 </Champ>
 
-                <Champ uid={uid} nom="email" label={cohorte ? FORMULAIRES.cohorte.labels.email : L.email} erreur={erreurs.email}>
+                <Champ uid={uid} nom="email" label={court ? F.labels.email : L.email} erreur={erreurs.email}>
                     <input type="email" autoComplete="email" inputMode="email" required {...attrs('email')} />
                 </Champ>
 
                 {telephoneAffiche && (
-                    <Champ uid={uid} nom="telephone" label={cohorte ? FORMULAIRES.cohorte.labels.telephone : telephoneRequis ? L.telephone : L.telephoneFacultatif} erreur={erreurs.telephone}>
+                    <Champ uid={uid} nom="telephone" label={court ? F.labels.telephone : telephoneRequis ? L.telephone : L.telephoneFacultatif} erreur={erreurs.telephone}>
                         <input
                             type="tel"
                             autoComplete="tel"
@@ -263,6 +268,19 @@ const FormulaireDemande = ({
                     </Champ>
                 )}
 
+                {type === 'atelier' && (
+                    <Champ uid={uid} nom="connu" label={F.connu.label}>
+                        <select {...attrs('connu')} onBlur={undefined}>
+                            <option value="">{L.choisir}</option>
+                            {F.connu.options.map((o) => (
+                                <option key={o.value} value={o.value}>
+                                    {o.label}
+                                </option>
+                            ))}
+                        </select>
+                    </Champ>
+                )}
+
                 {/* Leurre anti-robots : invisible et hors parcours clavier. */}
                 <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                     <label htmlFor={`${uid}-site`}>Site web</label>
@@ -277,7 +295,7 @@ const FormulaireDemande = ({
                     />
                 </div>
 
-                {cohorte ? (
+                {court ? (
                     <div>
                         <label
                             htmlFor={`${uid}-consentement`}
@@ -294,7 +312,7 @@ const FormulaireDemande = ({
                                 aria-describedby={`${erreurs.consentement ? `${uid}-consentement-err ` : ''}${uid}-info`}
                                 className="mt-0.5 h-6 w-6 shrink-0 cursor-pointer rounded border-gray-400 accent-[#1B263B] focus:outline-none focus:ring-2 focus:ring-[#C5A059] focus:ring-offset-2"
                             />
-                            <span>{FORMULAIRES.cohorte.consentement}</span>
+                            <span>{F.consentement}</span>
                         </label>
                         {erreurs.consentement && (
                             <p id={`${uid}-consentement-err`} className="mt-1 text-sm text-[#B42318]">
@@ -302,7 +320,7 @@ const FormulaireDemande = ({
                             </p>
                         )}
                         <p id={`${uid}-info`} className="mt-2 text-sm text-gray-700 leading-relaxed">
-                            {FORMULAIRES.cohorte.infoAvant}{' '}
+                            {F.infoAvant}{' '}
                             <a href={`mailto:${ENTREPRISE.courriel}`} className="underline text-[#1B263B] hover:text-[#8A6A2F]">
                                 {ENTREPRISE.courriel}
                             </a>
@@ -350,8 +368,8 @@ const FormulaireDemande = ({
 
             <Bouton type="submit" taille="lg" className="w-full mt-6" disabled={etat === 'envoi'} aria-busy={etat === 'envoi'}>
                 {etat === 'envoi'
-                    ? cohorte
-                        ? FORMULAIRES.cohorte.envoiEnCours
+                    ? court
+                        ? F.envoiEnCours
                         : FORMULAIRES.envoiEnCours
                     : boutonLabel || FORMULAIRES.envoyer}
             </Bouton>

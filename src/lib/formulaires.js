@@ -126,8 +126,8 @@ export function normaliserTelephone(brut) {
 }
 
 /** Valide un champ du formulaire cohorte. Renvoie le message d'erreur, ou '' si valide. */
-export function validerChampCohorte(nom, valeurs = {}) {
-    const E = FORMULAIRES.cohorte.erreurs;
+export function validerChampCohorte(nom, valeurs = {}, type = 'cohorte') {
+    const E = FORMULAIRES[type].erreurs;
     if (nom === 'prenom') {
         const n = texte(valeurs.prenom).length;
         return n < 2 || n > 50 ? E.prenom : '';
@@ -138,10 +138,10 @@ export function validerChampCohorte(nom, valeurs = {}) {
     return '';
 }
 
-export function validerCohorte(valeurs = {}) {
+export function validerCohorte(valeurs = {}, type = 'cohorte') {
     const erreurs = {};
     ['prenom', 'email', 'telephone', 'consentement'].forEach((nom) => {
-        const e = validerChampCohorte(nom, valeurs);
+        const e = validerChampCohorte(nom, valeurs, type);
         if (e) erreurs[nom] = e;
     });
     return erreurs;
@@ -160,6 +160,39 @@ export async function envoyerCohorte({ prenom, email, telephone, consentement } 
 
     const attribution = lireAttribution();
     const notes = [`type=cohorte-fondatrice`, `consentement=${CONSENTEMENT_COHORTE_VERSION}`];
+    if (uneLigne(attribution.code)) notes.push(`code=${uneLigne(attribution.code)}`);
+    const utm = [attribution.utm_source, attribution.utm_medium, attribution.utm_campaign];
+    if (utm.some(Boolean)) notes.push(`utm=${utm.map((u) => uneLigne(u) || '-').join('/')}`);
+
+    const { error } = await supabase.from('waitlist').insert({
+        first_name: texte(prenom),
+        email: texte(email).toLowerCase(),
+        phone: tel,
+        source: normalizeSource(attribution.source || attribution.utm_source),
+        pack: null,
+        call_preference: null,
+        notes: notes.join('; '),
+        consent: true,
+    });
+
+    // 23505 = courriel déjà inscrit : on affiche la confirmation normale.
+    if (error && error.code !== '23505') return { ok: false, error };
+    return { ok: true };
+}
+
+// ── Atelier parents du 28 décembre (type « atelier ») ────────────────────────
+// Mêmes éléments que la cohorte, plus « comment avez-vous entendu parler » (liste fermée).
+export const CONSENTEMENT_ATELIER_VERSION = 'recontact-atelier-v1';
+
+/** notes : « type=atelier; consentement=…; connu=…; code=…; utm=source/medium/campaign ». */
+export async function envoyerAtelier({ prenom, email, telephone, consentement, connu } = {}) {
+    if (consentement !== true) return { ok: false, error: new Error('consentement') };
+    const tel = normaliserTelephone(telephone);
+    if (!tel) return { ok: false, error: new Error('telephone') };
+
+    const attribution = lireAttribution();
+    const notes = [`type=atelier`, `consentement=${CONSENTEMENT_ATELIER_VERSION}`];
+    if (FORMULAIRES.atelier.connu.options.some((o) => o.value === connu)) notes.push(`connu=${connu}`);
     if (uneLigne(attribution.code)) notes.push(`code=${uneLigne(attribution.code)}`);
     const utm = [attribution.utm_source, attribution.utm_medium, attribution.utm_campaign];
     if (utm.some(Boolean)) notes.push(`utm=${utm.map((u) => uneLigne(u) || '-').join('/')}`);
