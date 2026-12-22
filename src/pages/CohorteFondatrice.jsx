@@ -10,7 +10,7 @@ import Bouton from '../components/shared/Bouton';
 import FormulaireDemande from '../components/shared/FormulaireDemande';
 import Faq from '../components/shared/Faq';
 import { ACCUEIL, FORMULAIRES } from '../content/textes';
-import { APPEL, GARANTIE, MAISON, PROGRAMMES, formatPrix, prixGroupe } from '../data/offre';
+import { APPEL, ENTREPRISE, GARANTIE, MAISON, PROGRAMMES, formatPrix, prixGroupe } from '../data/offre';
 import photoFondateur from '../assets/lylian-celma.webp';
 import schemaAvantApres from '../assets/cohorte-avant-apres.jpg';
 
@@ -18,9 +18,6 @@ const G = PROGRAMMES.groupe;
 const PRIX = prixGroupe();
 const GROUPES = 2;
 const PLACES_TOTAL = GROUPES * G.enfantsMax; // 8 places
-// Lieu des séances. [À CONFIRMER] : offre.js précise de ne nommer un centre qu'avec
-// une entente écrite. Adresse fournie par Lylian pour cette page (déc. 2026).
-const LIEU = { nom: 'Centre Saint-Denis', adresse: '5115, rue Rivard, Montréal' };
 
 const SEO_PAGE = {
     title: 'Cohorte fondatrice THRIVE — 13 ateliers sportifs dès le 30 janvier 2027',
@@ -49,7 +46,7 @@ const ETAPES = [
 
 const PRATIQUE = [
     { icone: CalendarDays, titre: 'Horaires', texte: 'Samedi 9 h ou 10 h 10. Vous choisissez une plage.' },
-    { icone: MapPin, titre: 'Lieu', texte: `${LIEU.nom}, ${LIEU.adresse}` },
+    { icone: MapPin, titre: 'Lieu', texte: ENTREPRISE.lieu },
     { icone: Users, titre: 'Encadrement', texte: `${GROUPES} groupes de ${G.enfantsMax} enfants, 2 adultes par groupe` },
     { icone: Clock, titre: 'Début', texte: 'Samedi 30 janvier 2027' },
 ];
@@ -106,7 +103,7 @@ const CohorteFondatrice = () => (
 
                     <section aria-labelledby="atelier-parents" className="-mt-6 bg-white rounded-[2rem] p-6 sm:p-7 border-2 border-[#C5A059] shadow-sm">
                         <h2 id="atelier-parents" className="text-xl sm:text-2xl font-serif font-bold text-[#1B263B] leading-snug">
-                            Atelier gratuit pour les parents, en visio, le lundi 28 décembre à 12 h (heure de Montréal), 45 minutes.
+                            Atelier gratuit pour les parents, en visio, le mardi 12 janvier à 20 h (heure de Montréal), 45 minutes.
                         </h2>
                         <p className="mt-2 text-lg text-gray-700 leading-relaxed">
                             Quand votre enfant lâche dès que c’est difficile : quoi dire, quoi faire.
@@ -182,7 +179,7 @@ const CohorteFondatrice = () => (
                                 <span className="text-lg text-white/90">taxes incluses</span>
                             </p>
                             <p className="mt-2 text-white/95">
-                                Payable en 2 versements de {formatPrix(PRIX / 2)} : à l’inscription et à la 7<sup>e</sup> séance.
+                                Rien à payer aujourd’hui. {formatPrix(PRIX / 2)} au début de la 1<sup>re</sup> séance, {formatPrix(PRIX / 2)} à la 7<sup>e</sup>.
                             </p>
                             <ul className="mt-4 space-y-2 text-white/95">
                                 <li className="flex items-start gap-3">

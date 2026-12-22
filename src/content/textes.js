@@ -546,7 +546,7 @@ export const FORMULAIRES = {
         },
         succes: (prenom) => `Merci${prenom ? ', ' + prenom : ''}. Lylian vous rappelle dans la semaine.`,
     },
-    // Formulaire de l’atelier parents du 28 décembre (type « atelier ») : rien sur l’enfant.
+    // Formulaire de l’atelier parents du 12 janvier (type « atelier ») : rien sur l’enfant.
     atelier: {
         titre: 'Réserver ma place',
         labels: { prenom: 'Votre prénom', email: 'Votre courriel', telephone: 'Votre téléphone' },
@@ -575,7 +575,7 @@ export const FORMULAIRES = {
             telephone: 'Indiquez un numéro à 10 chiffres, par exemple 514 555-1234.',
             consentement: 'Cochez cette case pour réserver votre place.',
         },
-        succes: () => 'C’est noté. Le lien de la visio vous sera envoyé avant le 28 décembre.',
+        succes: () => 'C’est noté. Le lien de la visio vous sera envoyé avant le 12 janvier.',
     },
     envoyer: 'Envoyer',
     envoiEnCours: 'Envoi en cours…',

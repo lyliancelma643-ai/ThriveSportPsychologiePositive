@@ -1,4 +1,4 @@
-// Page « Atelier parents » du 28 décembre 2026 (en visio).
+// Page « Atelier parents » du 12 janvier 2027 (en visio).
 // Aucune question sur l’enfant (Loi 25). Le lien de la visio n’est jamais publié ici.
 
 import React from 'react';
@@ -8,13 +8,13 @@ import FormulaireDemande from '../components/shared/FormulaireDemande';
 import { FORMULAIRES } from '../content/textes';
 
 const SEO_PAGE = {
-    title: 'Atelier gratuit pour les parents, en visio, le 28 décembre | THRIVE',
+    title: 'Atelier gratuit pour les parents, en visio, le 12 janvier | THRIVE',
     description:
-        'Quand votre enfant lâche dès que c’est difficile : quoi dire, quoi faire. Atelier gratuit de 45 minutes pour les parents, le lundi 28 décembre à 12 h (heure de Montréal).',
+        'Quand votre enfant lâche dès que c’est difficile : quoi dire, quoi faire. Atelier gratuit de 45 minutes pour les parents, le mardi 12 janvier à 20 h (heure de Montréal).',
 };
 
 const PRATIQUE = [
-    { icone: CalendarDays, texte: 'Lundi 28 décembre à 12 h (heure de Montréal), en visio' },
+    { icone: CalendarDays, texte: 'Mardi 12 janvier à 20 h (heure de Montréal), en visio' },
     { icone: Clock, texte: '45 minutes, sans préparation' },
     { icone: Video, texte: 'Gratuit, pour les parents' },
 ];

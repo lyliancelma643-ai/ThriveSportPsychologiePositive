@@ -180,7 +180,7 @@ export async function envoyerCohorte({ prenom, email, telephone, consentement } 
     return { ok: true };
 }
 
-// ── Atelier parents du 28 décembre (type « atelier ») ────────────────────────
+// ── Atelier parents du 12 janvier (type « atelier ») ────────────────────────
 // Mêmes éléments que la cohorte, plus « comment avez-vous entendu parler » (liste fermée).
 export const CONSENTEMENT_ATELIER_VERSION = 'recontact-atelier-v1';
 

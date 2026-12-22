@@ -21,7 +21,7 @@ export const ENTREPRISE = {
     telephoneHref: 'tel:+12633622030',
     ville: 'Montréal',
     // Lieu des séances : jamais le nom d'un centre sans entente écrite.
-    lieu: 'Sur le Plateau-Mont-Royal, à Montréal. Le lieu exact vous est confirmé à l’inscription.',
+    lieu: 'Sur le Plateau-Mont-Royal, à Montréal. L’adresse exacte est écrite au contrat, avant de signer.',
     quartiers: ['Plateau-Mont-Royal', 'Mile End', 'Outremont', 'Westmount'],
     site: 'https://thrivesportpositive.com',
     lancement: 'janvier 2027',
