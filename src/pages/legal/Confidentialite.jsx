@@ -92,10 +92,13 @@ const Confidentialite = () => (
                     Analytics) ;
                 </li>
                 <li>
+                    <strong>Resend</strong> : envoi des courriels liés à votre demande ;
+                </li>
+                <li>
                     <strong>Cal.com</strong> : réservation en ligne de l’appel, lorsqu’elle est offerte ;
                 </li>
                 <li>
-                    <strong>Stripe</strong> : paiement des programmes, hors de ce site ;
+                    <strong>Stripe</strong> : enregistrement de la carte et paiement des programmes, hors de ce site ;
                 </li>
                 <li>
                     <strong>Apple, Google et RevenueCat</strong> : abonnements de l’application THRIVE Maison.

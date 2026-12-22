@@ -21,6 +21,10 @@ import Conditions from './pages/legal/Conditions';
 import Demoday from './pages/Demoday';
 import CohorteFondatrice from './pages/CohorteFondatrice';
 import Atelier from './pages/Atelier';
+import MaPlace from './pages/MaPlace';
+import Seance from './pages/Seance';
+import Suivi from './pages/Suivi';
+import Desabonnement from './pages/Desabonnement';
 import { capturerAttribution } from './lib/attribution';
 import { PAGE_INTROUVABLE } from './content/textes';
 import './styles.css';
@@ -113,6 +117,11 @@ const App = () => {
                     <Route path="/appel" element={<Appel />} />
                     <Route path="/cohorte-fondatrice" element={<CohorteFondatrice />} />
                     <Route path="/atelier" element={<Atelier />} />
+                    {/* Pages privées, ouvertes depuis un courriel (noindex, hors menu et hors plan du site) */}
+                    <Route path="/ma-place" element={<MaPlace />} />
+                    <Route path="/seance" element={<Seance />} />
+                    <Route path="/suivi" element={<Suivi />} />
+                    <Route path="/desabonnement" element={<Desabonnement />} />
                     <Route path="/confidentialite" element={<Confidentialite />} />
                     <Route path="/conditions" element={<Conditions />} />
 

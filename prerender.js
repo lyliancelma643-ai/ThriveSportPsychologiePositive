@@ -29,6 +29,11 @@ const routes = [
     // Page d'événement (noindex) : prérendue pour s'afficher vite, volontairement
     // absente de `dynamicRoutes` pour rester hors du plan du site.
     '/demoday',
+    // Pages privées du parcours (noindex) : même raison, même exclusion.
+    '/ma-place',
+    '/seance',
+    '/suivi',
+    '/desabonnement',
 ];
 
 // index.html contient des balises <meta> statiques (description, Open Graph,
