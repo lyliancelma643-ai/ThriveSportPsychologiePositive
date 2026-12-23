@@ -22,7 +22,8 @@ const Footer = () => {
         { to: '/methode', label: 'La méthode' },
         { to: '/a-propos', label: 'À propos' },
         { to: '/partenaires', label: 'Partenaires' },
-        { to: '/accompagnements#reserver', label: CTA.reserverCourt },
+        { to: '/atelier', label: 'Atelier gratuit pour les parents' },
+        { to: '/reserver', label: CTA.reserverCourt },
         { to: '/appel', label: CTA.appelCourt },
     ];
 

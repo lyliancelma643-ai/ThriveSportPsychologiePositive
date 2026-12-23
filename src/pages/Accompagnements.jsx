@@ -79,7 +79,7 @@ const Accompagnements = () => {
                         </h1>
                         <p className="mt-6 text-lg sm:text-xl text-gray-700 leading-relaxed max-w-xl">{P.texte}</p>
                         <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
-                            <CtaReserver taille="lg" className="w-full sm:w-auto" />
+                            <CtaReserver to="/accompagnements#reserver" taille="lg" className="w-full sm:w-auto" />
                             <CtaAppel taille="lg" variante="secondaire" className="w-full sm:w-auto" />
                         </div>
                         <ul className="mt-6 space-y-2 text-gray-700">

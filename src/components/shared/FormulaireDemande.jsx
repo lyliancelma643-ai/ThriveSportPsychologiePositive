@@ -10,7 +10,7 @@ import {
     validerDemande,
 } from '../../lib/formulaires';
 import { FORMULAIRES } from '../../content/textes';
-import { ENTREPRISE } from '../../data/offre';
+import { ATELIER, ENTREPRISE, atelierAVenir } from '../../data/offre';
 
 // Formulaire de demande réutilisable → public.waitlist (via envoyerDemande).
 //
@@ -183,6 +183,18 @@ const FormulaireDemande = ({
                     </h3>
                     {!court && confirmation?.texte && <p className="mt-3 text-gray-600 leading-relaxed">{confirmation.texte}</p>}
                 </div>
+                {type === 'atelier' && (
+                    <div className="mt-6 border-t border-gray-200 pt-6">
+                        <p className="text-lg text-gray-700">Et pour votre enfant ? Réserver une place, en groupe ou en individuel, est gratuit aussi.</p>
+                        <Bouton to="/reserver" variante="secondaire" className="mt-4 w-full sm:w-auto">Voir les places</Bouton>
+                    </div>
+                )}
+                {!['atelier', 'partenaire'].includes(type) && atelierAVenir() && (
+                    <div className="mt-6 border-t border-gray-200 pt-6">
+                        <p className="text-lg text-gray-700">En attendant, venez à l’atelier gratuit pour les parents : {ATELIER.quand.replace(/^M/, 'm')}, en visio.</p>
+                        <Bouton to="/atelier" variante="secondaire" className="mt-4 w-full sm:w-auto">M’inscrire à l’atelier</Bouton>
+                    </div>
+                )}
             </div>
         );
     }

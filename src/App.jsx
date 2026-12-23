@@ -25,6 +25,7 @@ import MaPlace from './pages/MaPlace';
 import Seance from './pages/Seance';
 import Suivi from './pages/Suivi';
 import Desabonnement from './pages/Desabonnement';
+import Reserver from './pages/Reserver';
 import { capturerAttribution } from './lib/attribution';
 import { PAGE_INTROUVABLE } from './content/textes';
 import './styles.css';
@@ -122,6 +123,7 @@ const App = () => {
                     <Route path="/seance" element={<Seance />} />
                     <Route path="/suivi" element={<Suivi />} />
                     <Route path="/desabonnement" element={<Desabonnement />} />
+                    <Route path="/reserver" element={<Reserver />} />
                     <Route path="/confidentialite" element={<Confidentialite />} />
                     <Route path="/conditions" element={<Conditions />} />
 
