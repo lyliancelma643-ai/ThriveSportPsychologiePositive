@@ -536,7 +536,7 @@ export const FORMULAIRES = {
             'J’accepte que THRIVE Sport Positive inc. me recontacte par téléphone ou par courriel au sujet de la cohorte fondatrice.',
         infoAvant:
             'Vos coordonnées servent uniquement à vous rappeler au sujet de la cohorte fondatrice. Elles ne sont ni vendues ni partagées. Vous pouvez demander leur retrait à tout moment :',
-        envoyer: 'Réserver votre place !',
+        envoyer: 'Réserver ma place, c’est gratuit',
         envoiEnCours: 'Envoi…',
         erreurs: {
             prenom: 'Indiquez votre prénom (2 à 50 caractères).',
@@ -544,7 +544,8 @@ export const FORMULAIRES = {
             telephone: 'Indiquez un numéro à 10 chiffres, par exemple 514 555-1234.',
             consentement: 'Cochez cette case pour qu’on puisse vous rappeler.',
         },
-        succes: (prenom) => `Merci${prenom ? ', ' + prenom : ''}. Lylian vous rappelle dans la semaine.`,
+        succes: (prenom) =>
+            `Merci${prenom ? ', ' + prenom : ''}. Un courriel vous arrive dans les 15 minutes pour confirmer votre place. Pensez à regarder dans les indésirables.`,
     },
     // Formulaire de l’atelier parents du 12 janvier (type « atelier ») : rien sur l’enfant.
     atelier: {
@@ -575,7 +576,7 @@ export const FORMULAIRES = {
             telephone: 'Indiquez un numéro à 10 chiffres, par exemple 514 555-1234.',
             consentement: 'Cochez cette case pour réserver votre place.',
         },
-        succes: () => 'C’est noté. Le lien de la visio vous sera envoyé avant le 12 janvier.',
+        succes: () => 'C’est noté. Un courriel de confirmation vous arrive dans les 15 minutes. Le lien de la visio suit la veille, puis dans l’heure avant. Pensez à regarder dans les indésirables.',
     },
     envoyer: 'Envoyer',
     envoiEnCours: 'Envoi en cours…',

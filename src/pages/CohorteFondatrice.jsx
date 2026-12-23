@@ -83,7 +83,7 @@ const CohorteFondatrice = () => (
                     <FormulaireDemande
                         type="cohorte"
                         titre={FORMULAIRES.cohorte.titre}
-                        texte={`${PLACES_TOTAL} places : ${GROUPES} groupes de ${G.enfantsMax} enfants, 2 adultes par groupe. On commence par un appel gratuit de ${APPEL.duree}, sans engagement.`}
+                        texte={`${PLACES_TOTAL} places : ${GROUPES} groupes de ${G.enfantsMax} enfants, 2 adultes par groupe. Rien à payer aujourd’hui : dans les 15 minutes, je vous écris pour confirmer votre place.`}
                         boutonLabel={FORMULAIRES.cohorte.envoyer}
                         className="!p-6 sm:!p-7"
                     />
