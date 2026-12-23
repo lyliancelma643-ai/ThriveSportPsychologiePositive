@@ -1,6 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ACCUEIL } from '../../content/textes';
-import { decembreGratuitActif } from '../../data/offre';
+import { ATELIER, atelierAVenir, decembreGratuitActif } from '../../data/offre';
 import { Waves } from '../ui/Waves';
 import CtaMaison from '../shared/CtaMaison';
 import CtaReserver from '../shared/CtaReserver';
@@ -35,6 +36,12 @@ const HeroAccueil = () => {
                                 Cohorte fondatrice
                             </Bouton>
                         </div>
+                        {atelierAVenir() && (
+                            <p className="mt-5 text-lg text-gray-700">
+                                Atelier gratuit pour les parents, en visio, {ATELIER.quand.replace(/^M/, 'm')}.{' '}
+                                <Link to="/atelier" className="font-semibold text-[#1B263B] underline underline-offset-4">M’inscrire</Link>
+                            </p>
+                        )}
                         {decembreGratuitActif() && (
                             <p className="mt-4 text-sm font-semibold text-[#8A6A2F]">{h.note}</p>
                         )}

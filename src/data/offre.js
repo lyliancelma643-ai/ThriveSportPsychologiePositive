@@ -126,6 +126,15 @@ export const APPEL = {
     calLink: env.VITE_CAL_LINK || '',
 };
 
+// ── Atelier gratuit pour les parents, en visio ───────────────────────────────
+//  Seule source de la date pour /reserver, le bandeau et les suites de formulaire.
+//  Passé cette heure, l'atelier disparaît tout seul de ces endroits.
+export const ATELIER = {
+    debut: '2027-01-12T20:00:00-05:00',
+    quand: 'Mardi 12 janvier à 20 h',
+};
+export const atelierAVenir = (maintenant = new Date()) => maintenant < new Date(ATELIER.debut);
+
 // ── Langue ───────────────────────────────────────────────────────────────────
 //  Le site est en français seulement. L'ancienne version anglaise (incomplète)
 //  est dans l'historique Git (src/locales/en, avant la refonte de nov. 2026).

@@ -54,6 +54,21 @@
             "source": "/pack/:slug*",
             "destination": "/programmes",
             "permanent": true
+        },
+        {
+            "source": "/r/:canal",
+            "destination": "/reserver?utm_source=:canal&utm_medium=lien",
+            "permanent": false
+        },
+        {
+            "source": "/visio/:canal",
+            "destination": "/atelier?utm_source=:canal&utm_medium=lien",
+            "permanent": false
+        },
+        {
+            "source": "/visio",
+            "destination": "/atelier",
+            "permanent": false
         }
     ],
     "rewrites": [

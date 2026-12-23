@@ -24,6 +24,7 @@ export default defineConfig({
                 '/appel',
                 '/cohorte-fondatrice',
                 '/atelier',
+                '/reserver',
                 '/confidentialite',
                 '/conditions'
             ],
