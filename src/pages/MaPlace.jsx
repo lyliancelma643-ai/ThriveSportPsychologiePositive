@@ -12,7 +12,7 @@ const heure = (iso) => {
     const [h, m] = new Intl.DateTimeFormat('fr-CA', { ...MTL, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso)).replace(/\s/g, '').split(/[h:]/);
     return `${Number(h)} h${m && m !== '00' ? ` ${m}` : ''}`;
 };
-const argent = (cents) => `${(cents / 100).toLocaleString('fr-CA')} $`;
+const argent = (cents) => `${(cents / 100).toLocaleString('fr-CA', { minimumFractionDigits: cents % 100 ? 2 : 0 })} $`;
 
 const OBTENU = [
     '13 séances d’une heure, le samedi matin, sur le Plateau-Mont-Royal',
@@ -32,8 +32,11 @@ const PANNE = 'Ça n’a pas fonctionné. Réessayez dans une minute, ou écrive
 const H1 = 'text-3xl sm:text-4xl font-serif font-bold text-[#1B263B] leading-tight';
 const CARTE = 'mt-6 bg-white rounded-[2rem] p-6 border border-gray-100 shadow-sm';
 
+// TPS 5 % et TVQ 9,975 %, arrondies comme à la base (versement_ouvrir).
+const avecTaxes = (cents) => cents + Math.round(cents * 0.05) + Math.round(cents * 0.09975);
+
 const Echeancier = ({ p }) => {
-    const part = 30000 - p.rabais_cents / 2;
+    const part = avecTaxes(30000 - p.rabais_cents / 2);
     return (
         <dl className={`${CARTE} divide-y divide-gray-100`}>
             {[['Aujourd’hui', '0 $'], [`${jour(p.seance1)}, au début de la 1re séance`, argent(part)], ['À la 7e séance', argent(part)], ['Total, taxes comprises', argent(part * 2)]].map(([k, v], i) => (
