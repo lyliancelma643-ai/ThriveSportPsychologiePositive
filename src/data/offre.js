@@ -58,9 +58,9 @@ export const MAISON = {
     prixMensuel: 14.99,
     prixAnnuel: 99,
     essaiPremium: '1 mois offert',
-    // « Décembre gratuit » : tout est ouvert gratuitement jusqu'à cette date.
-    // Le bandeau disparaît tout seul le lendemain.
-    toutGratuitJusquAu: '2026-12-31',
+    // Tout est ouvert gratuitement, sans date de fin annoncée (25 déc. 2026).
+    // Passer à false quand le premium est en vente.
+    toutGratuit: true,
     // 'beta'  → l'app est en bêta : le bouton ouvre le formulaire « Recevoir
     //           mon accès » (/maison#acces), Lylian envoie l'invitation.
     // 'ouvert'→ le bouton mène à l'inscription web et aux magasins d'applications.
@@ -146,9 +146,4 @@ export const formatPrix = (n) => {
         minimumFractionDigits: entier ? 0 : 2,
         maximumFractionDigits: 2,
     }).format(n) + ' $';
-};
-
-export const decembreGratuitActif = (aujourdHui = new Date()) => {
-    const fin = new Date(MAISON.toutGratuitJusquAu + 'T23:59:59-05:00');
-    return aujourdHui <= fin;
 };
