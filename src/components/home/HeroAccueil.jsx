@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ACCUEIL } from '../../content/textes';
-import { ATELIER, atelierAVenir, decembreGratuitActif } from '../../data/offre';
+import { ATELIER, MAISON, atelierAVenir } from '../../data/offre';
 import { Waves } from '../ui/Waves';
 import CtaMaison from '../shared/CtaMaison';
 import CtaReserver from '../shared/CtaReserver';
@@ -42,7 +42,7 @@ const HeroAccueil = () => {
                                 <Link to="/atelier" className="font-semibold text-[#1B263B] underline underline-offset-4">M’inscrire</Link>
                             </p>
                         )}
-                        {decembreGratuitActif() && (
+                        {MAISON.toutGratuit && (
                             <p className="mt-4 text-sm font-semibold text-[#8A6A2F]">{h.note}</p>
                         )}
                     </div>
