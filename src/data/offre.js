@@ -28,11 +28,10 @@ export const ENTREPRISE = {
 };
 
 // ── Taxes ────────────────────────────────────────────────────────────────────
-//  Décision du 1er nov. : rien d'affiché sous 30 000 $ de ventes.
-//  ⚠️ Inscription TPS/TVQ prévue en décembre avec le comptable : dès qu'elle est
-//  faite, remplacez cette ligne par 'Taxes applicables en sus.' (ou le texte
-//  validé par le comptable).
-export const NOTE_TAXES = 'Aucune taxe à ajouter.';
+//  Décision du 25 déc. 2026 : les prix des programmes en présentiel s'affichent
+//  « plus taxes ». La réservation (/ma-place, courriels, montants Stripe) doit
+//  suivre : elle vit dans les Edge Functions « parcours-* », pas dans ce dépôt.
+export const NOTE_TAXES = 'Prix des programmes en présentiel : plus taxes.';
 
 // ── Garantie (formulation décidée, à ne pas reformuler) ──────────────────────
 export const GARANTIE =
@@ -58,9 +57,9 @@ export const MAISON = {
     prixMensuel: 14.99,
     prixAnnuel: 99,
     essaiPremium: '1 mois offert',
-    // « Décembre gratuit » : tout est ouvert gratuitement jusqu'à cette date.
-    // Le bandeau disparaît tout seul le lendemain.
-    toutGratuitJusquAu: '2026-12-31',
+    // Tout est ouvert gratuitement, sans date de fin annoncée (25 déc. 2026).
+    // Passer à false quand le premium est en vente.
+    toutGratuit: true,
     // 'beta'  → l'app est en bêta : le bouton ouvre le formulaire « Recevoir
     //           mon accès » (/maison#acces), Lylian envoie l'invitation.
     // 'ouvert'→ le bouton mène à l'inscription web et aux magasins d'applications.
@@ -73,7 +72,7 @@ export const MAISON = {
 export const OFFRE_FONDATRICE = {
     active: true,
     finLe: '31 mars 2027', // « 600 $ les 3 premiers mois » de 2027
-    texte: 'Offre fondatrice : THRIVE Groupe à 600 $ et le premier mois de THRIVE Maison premium offert, pour toute inscription avant le 31 mars 2027.',
+    texte: 'Offre fondatrice : THRIVE Groupe à 600 $ plus taxes et le premier mois de THRIVE Maison premium offert, pour toute inscription avant le 31 mars 2027.',
 };
 
 export const PROGRAMMES = {
@@ -146,9 +145,4 @@ export const formatPrix = (n) => {
         minimumFractionDigits: entier ? 0 : 2,
         maximumFractionDigits: 2,
     }).format(n) + ' $';
-};
-
-export const decembreGratuitActif = (aujourdHui = new Date()) => {
-    const fin = new Date(MAISON.toutGratuitJusquAu + 'T23:59:59-05:00');
-    return aujourdHui <= fin;
 };

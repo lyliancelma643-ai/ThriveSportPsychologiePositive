@@ -36,16 +36,13 @@ const G = PROGRAMMES.groupe;
 const I = PROGRAMMES.individuel;
 const C = PROGRAMMES.complet;
 
-const dateLongue = (iso) =>
-    new Date(`${iso}T12:00:00`).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' });
-
 const Conditions = () => (
     <LegalPage
         title="Conditions d’utilisation et de vente"
         seoTitle="Conditions d’utilisation et de vente | THRIVE Sport Positive"
         description="Conditions du site, de THRIVE Maison et des programmes THRIVE Groupe, Individuel et Complet : prix, paiement, remboursement, absences et annulation."
         url="https://thrivesportpositive.com/conditions"
-        updated="24 novembre 2026"
+        updated="25 décembre 2026"
         sections={SECTIONS}
     >
         <Section id="objet" title="1. Objet et acceptation">
@@ -85,8 +82,8 @@ const Conditions = () => (
                 </li>
             </ul>
             <p>
-                Jusqu’au {dateLongue(MAISON.toutGratuitJusquAu)}, tout le contenu est ouvert gratuitement à toutes les
-                familles. L’application est actuellement en bêta : l’accès se fait sur demande.
+                {MAISON.toutGratuit && 'En ce moment, tout le contenu est ouvert gratuitement à toutes les familles. '}
+                L’application est actuellement en bêta : l’accès se fait sur demande.
             </p>
             <p>
                 Les familles inscrites à un programme THRIVE Groupe, Individuel ou Complet ont accès au premium pendant
@@ -167,8 +164,7 @@ const Conditions = () => (
                 </li>
             </ul>
             <p>
-                {PAIEMENT_PROGRAMMES} Les paiements sont traités par Stripe. {NOTE_TAXES}{' '}
-                <ToConfirm>mention des taxes à mettre à jour après l’inscription à la TPS et à la TVQ</ToConfirm>
+                {PAIEMENT_PROGRAMMES} Les paiements sont traités par Stripe. {NOTE_TAXES}
             </p>
         </Section>
 
