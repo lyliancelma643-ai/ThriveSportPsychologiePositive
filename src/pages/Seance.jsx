@@ -6,7 +6,7 @@ import Bouton from '../components/shared/Bouton';
 import { jetonDeLAncre, seanceParcours } from '../lib/parcours';
 
 const ETATS = { paye: 'Payé', echec: 'Refusé par la banque : le parent a reçu un lien', en_cours: 'En cours', a_reessayer: 'Pas de réponse de Stripe : réessaie dans 10 minutes', contrat_non_signe: 'Contrat non signé', sans_carte: 'Pas de carte', trop_tot: 'Trop tôt', paiement_ouvert: 'Le parent est en train de payer' };
-const argent = (c) => `${(c / 100).toLocaleString('fr-CA')} $`;
+const argent = (c) => `${(c / 100).toLocaleString('fr-CA', { minimumFractionDigits: c % 100 ? 2 : 0 })} $`;
 
 const Seance = () => {
     const [s, setS] = useState(null);
