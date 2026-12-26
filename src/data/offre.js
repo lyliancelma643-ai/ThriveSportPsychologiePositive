@@ -28,11 +28,10 @@ export const ENTREPRISE = {
 };
 
 // ── Taxes ────────────────────────────────────────────────────────────────────
-//  Décision du 1er nov. : rien d'affiché sous 30 000 $ de ventes.
-//  ⚠️ Inscription TPS/TVQ prévue en décembre avec le comptable : dès qu'elle est
-//  faite, remplacez cette ligne par 'Taxes applicables en sus.' (ou le texte
-//  validé par le comptable).
-export const NOTE_TAXES = 'Aucune taxe à ajouter.';
+//  Décision du 26 déc. 2026 : les prix des programmes en présentiel s'affichent
+//  « plus taxes ». Avant d'activer le parcours de réservation (/ma-place, courriels,
+//  Stripe), il doit prélever et annoncer les mêmes montants.
+export const NOTE_TAXES = 'Prix des programmes en présentiel : plus taxes.';
 
 // ── Garantie (formulation décidée, à ne pas reformuler) ──────────────────────
 export const GARANTIE =
@@ -73,7 +72,7 @@ export const MAISON = {
 export const OFFRE_FONDATRICE = {
     active: true,
     finLe: '31 mars 2027', // « 600 $ les 3 premiers mois » de 2027
-    texte: 'Offre fondatrice : THRIVE Groupe à 600 $ et le premier mois de THRIVE Maison premium offert, pour toute inscription avant le 31 mars 2027.',
+    texte: 'Offre fondatrice : THRIVE Groupe à 600 $ plus taxes et le premier mois de THRIVE Maison premium offert, pour toute inscription avant le 31 mars 2027.',
 };
 
 export const PROGRAMMES = {
