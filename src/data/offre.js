@@ -28,9 +28,9 @@ export const ENTREPRISE = {
 };
 
 // ── Taxes ────────────────────────────────────────────────────────────────────
-//  Décision du 25 déc. 2026 : les prix des programmes en présentiel s'affichent
-//  « plus taxes ». La réservation (/ma-place, courriels, montants Stripe) doit
-//  suivre : elle vit dans les Edge Functions « parcours-* », pas dans ce dépôt.
+//  Décision du 26 déc. 2026 : les prix des programmes en présentiel s'affichent
+//  « plus taxes ». Avant d'activer le parcours de réservation (/ma-place, courriels,
+//  Stripe), il doit prélever et annoncer les mêmes montants.
 export const NOTE_TAXES = 'Prix des programmes en présentiel : plus taxes.';
 
 // ── Garantie (formulation décidée, à ne pas reformuler) ──────────────────────
@@ -131,8 +131,10 @@ export const APPEL = {
 export const ATELIER = {
     debut: '2027-01-12T20:00:00-05:00',
     quand: 'Mardi 12 janvier à 20 h',
+    // true : l'atelier n'est plus annoncé et /atelier ne prend plus d'inscription.
+    enPause: true,
 };
-export const atelierAVenir = (maintenant = new Date()) => maintenant < new Date(ATELIER.debut);
+export const atelierAVenir = (maintenant = new Date()) => !ATELIER.enPause && maintenant < new Date(ATELIER.debut);
 
 // ── Langue ───────────────────────────────────────────────────────────────────
 //  Le site est en français seulement. L'ancienne version anglaise (incomplète)

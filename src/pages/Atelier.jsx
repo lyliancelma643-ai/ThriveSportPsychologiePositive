@@ -5,7 +5,9 @@ import React from 'react';
 import { CalendarDays, Clock, Video } from 'lucide-react';
 import SEO from '../components/seo/SEO';
 import FormulaireDemande from '../components/shared/FormulaireDemande';
+import Bouton from '../components/shared/Bouton';
 import { FORMULAIRES } from '../content/textes';
+import { ATELIER } from '../data/offre';
 
 const SEO_PAGE = {
     title: 'Atelier gratuit pour les parents, en visio, le 12 janvier | THRIVE',
@@ -19,7 +21,18 @@ const PRATIQUE = [
     { icone: Video, texte: 'Gratuit, pour les parents' },
 ];
 
-const Atelier = () => (
+const EnPause = () => (
+    <>
+        <SEO title="Atelier pour les parents en pause | THRIVE" description="L’atelier pour les parents est en pause pour le moment." />
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 py-16 text-center">
+            <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#1B263B] leading-tight">L’atelier pour les parents est en pause.</h1>
+            <p className="mt-4 text-lg text-gray-700">Il n’aura pas lieu le 12 janvier. Vous pouvez toujours nous parler de votre enfant ou réserver une place.</p>
+            <Bouton to="/reserver" className="mt-8 w-full sm:w-auto">Voir les autres façons de commencer</Bouton>
+        </div>
+    </>
+);
+
+const Atelier = () => ATELIER.enPause ? <EnPause /> : (
     <>
         <SEO title={SEO_PAGE.title} description={SEO_PAGE.description} />
 

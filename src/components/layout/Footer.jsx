@@ -4,6 +4,7 @@ import { Mail, Phone } from 'lucide-react';
 import logo from '../../assets/logo.png';
 import { ENTREPRISE, PROGRAMMES, MAISON } from '../../data/offre';
 import { PIED, CTA } from '../../content/textes';
+import { atelierAVenir } from '../../data/offre';
 
 const lien = 'text-sm text-white/75 hover:text-white hover:underline underline-offset-4 transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]';
 const titreCol = 'text-[#C5A059] font-bold text-xs uppercase tracking-widest mb-4';
@@ -22,7 +23,7 @@ const Footer = () => {
         { to: '/methode', label: 'La méthode' },
         { to: '/a-propos', label: 'À propos' },
         { to: '/partenaires', label: 'Partenaires' },
-        { to: '/atelier', label: 'Atelier gratuit pour les parents' },
+        ...(atelierAVenir() ? [{ to: '/atelier', label: 'Atelier gratuit pour les parents' }] : []),
         { to: '/reserver', label: CTA.reserverCourt },
         { to: '/appel', label: CTA.appelCourt },
     ];
