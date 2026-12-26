@@ -42,7 +42,7 @@ const Conditions = () => (
         seoTitle="Conditions d’utilisation et de vente | THRIVE Sport Positive"
         description="Conditions du site, de THRIVE Maison et des programmes THRIVE Groupe, Individuel et Complet : prix, paiement, remboursement, absences et annulation."
         url="https://thrivesportpositive.com/conditions"
-        updated="25 décembre 2026"
+        updated="26 décembre 2026"
         sections={SECTIONS}
     >
         <Section id="objet" title="1. Objet et acceptation">
@@ -164,8 +164,7 @@ const Conditions = () => (
                 </li>
             </ul>
             <p>
-                {PAIEMENT_PROGRAMMES} Les paiements sont traités par Stripe. {NOTE_TAXES}{' '}
-                <ToConfirm>mention des taxes à mettre à jour après l’inscription à la TPS et à la TVQ</ToConfirm>
+                {PAIEMENT_PROGRAMMES} Les paiements sont traités par Stripe. {NOTE_TAXES}
             </p>
         </Section>
 
