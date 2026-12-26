@@ -46,8 +46,8 @@ const Reserver = () => {
     return (
         <>
             <SEO
-                title="Réserver gratuitement : atelier en visio, groupe ou individuel | THRIVE"
-                description="Trois façons de commencer avec THRIVE, à Montréal ou de chez vous : l’atelier gratuit pour les parents, une place en petit groupe, ou l’accompagnement individuel. Réserver est gratuit."
+                title={atelierAVenir() ? 'Réserver gratuitement : atelier en visio, groupe ou individuel | THRIVE' : 'Réserver gratuitement : groupe ou individuel | THRIVE'}
+                description={atelierAVenir() ? 'Trois façons de commencer avec THRIVE, à Montréal ou de chez vous : l’atelier gratuit pour les parents, une place en petit groupe, ou l’accompagnement individuel. Réserver est gratuit.' : 'Deux façons de commencer avec THRIVE à Montréal : une place en petit groupe ou l’accompagnement individuel. Réserver est gratuit.'}
             />
             <div className="bg-[#f8f9fa]">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">

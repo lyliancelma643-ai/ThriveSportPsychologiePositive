@@ -131,8 +131,10 @@ export const APPEL = {
 export const ATELIER = {
     debut: '2027-01-12T20:00:00-05:00',
     quand: 'Mardi 12 janvier à 20 h',
+    // true : l'atelier n'est plus annoncé et /atelier ne prend plus d'inscription.
+    enPause: true,
 };
-export const atelierAVenir = (maintenant = new Date()) => maintenant < new Date(ATELIER.debut);
+export const atelierAVenir = (maintenant = new Date()) => !ATELIER.enPause && maintenant < new Date(ATELIER.debut);
 
 // ── Langue ───────────────────────────────────────────────────────────────────
 //  Le site est en français seulement. L'ancienne version anglaise (incomplète)

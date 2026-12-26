@@ -10,7 +10,7 @@ import Bouton from '../components/shared/Bouton';
 import FormulaireDemande from '../components/shared/FormulaireDemande';
 import Faq from '../components/shared/Faq';
 import { ACCUEIL, FORMULAIRES } from '../content/textes';
-import { APPEL, ENTREPRISE, GARANTIE, MAISON, PROGRAMMES, formatPrix, prixGroupe } from '../data/offre';
+import { APPEL, ENTREPRISE, GARANTIE, MAISON, PROGRAMMES, formatPrix, prixGroupe, atelierAVenir } from '../data/offre';
 import photoFondateur from '../assets/lylian-celma.webp';
 import schemaAvantApres from '../assets/cohorte-avant-apres.jpg';
 
@@ -101,17 +101,19 @@ const CohorteFondatrice = () => (
                         </p>
                     </header>
 
-                    <section aria-labelledby="atelier-parents" className="-mt-6 bg-white rounded-[2rem] p-6 sm:p-7 border-2 border-[#C5A059] shadow-sm">
-                        <h2 id="atelier-parents" className="text-xl sm:text-2xl font-serif font-bold text-[#1B263B] leading-snug">
-                            Atelier gratuit pour les parents, en visio, le mardi 12 janvier à 20 h (heure de Montréal), 45 minutes.
-                        </h2>
-                        <p className="mt-2 text-lg text-gray-700 leading-relaxed">
-                            Quand votre enfant lâche dès que c’est difficile : quoi dire, quoi faire.
-                        </p>
-                        <Bouton to="/atelier" className="mt-5 w-full sm:w-auto" icone={<ArrowRight size={18} aria-hidden="true" />}>
-                            Réserver ma place à l’atelier
-                        </Bouton>
-                    </section>
+                    {atelierAVenir() && (
+                        <section aria-labelledby="atelier-parents" className="-mt-6 bg-white rounded-[2rem] p-6 sm:p-7 border-2 border-[#C5A059] shadow-sm">
+                            <h2 id="atelier-parents" className="text-xl sm:text-2xl font-serif font-bold text-[#1B263B] leading-snug">
+                                Atelier gratuit pour les parents, en visio, le mardi 12 janvier à 20 h (heure de Montréal), 45 minutes.
+                            </h2>
+                            <p className="mt-2 text-lg text-gray-700 leading-relaxed">
+                                Quand votre enfant lâche dès que c’est difficile : quoi dire, quoi faire.
+                            </p>
+                            <Bouton to="/atelier" className="mt-5 w-full sm:w-auto" icone={<ArrowRight size={18} aria-hidden="true" />}>
+                                Réserver ma place à l’atelier
+                            </Bouton>
+                        </section>
+                    )}
 
                     <figure>
                         <img
