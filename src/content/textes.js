@@ -46,7 +46,7 @@ export const ACCUEIL = {
             'Votre enfant lâche dès que c’est difficile, ou reste dans son coin ? THRIVE l’aide à prendre confiance, avec vous : 10 minutes par soir à la maison avec l’app, et un coach sur le terrain pour le vivre en vrai.',
         ctaPrincipal: CTA.maisonBeta,
         ctaSecondaire: CTA.reserver,
-        note: 'L’app est gratuite pour toutes les familles jusqu’au 31 décembre. Les accompagnements en présentiel commencent en janvier.',
+        note: 'En ce moment, l’app est gratuite pour toutes les familles. Les accompagnements en présentiel commencent en janvier.',
     },
     situations: {
         titre: 'Vous reconnaissez votre enfant ?',
@@ -200,12 +200,12 @@ export const PAGE_MAISON = {
         premiumTexte: MAISON.premium,
         premiumEssai: `${MAISON.essaiPremium}, sans engagement.`,
         inclus: 'Inclus pendant les programmes THRIVE Groupe, Individuel et Complet, puis 3 mois offerts.',
-        decembre: 'En décembre, tout est gratuit pour toutes les familles.',
+        toutGratuit: 'En ce moment, tout est gratuit pour toutes les familles.',
     },
     acces: {
         titreBeta: 'Recevoir mon accès',
         texteBeta:
-            'L’app est en bêta. Laissez votre courriel : nous vous envoyons votre accès personnel, et c’est gratuit jusqu’au 31 décembre.',
+            'L’app est en bêta. Laissez votre courriel : nous vous envoyons votre accès personnel. En ce moment, l’app est gratuite.',
         titreOuvert: 'Commencer maintenant',
         texteOuvert: 'Créez votre compte en une minute, sur le web ou dans l’app.',
         bientot: 'Bientôt sur l’App Store et Google Play.',
@@ -638,8 +638,8 @@ export const NAV = {
     ],
 };
 
-export const BANDEAU_DECEMBRE = {
-    texte: 'En décembre, THRIVE Maison est gratuite pour toutes les familles.',
+export const BANDEAU_GRATUIT = {
+    texte: 'En ce moment, THRIVE Maison est gratuite pour toutes les familles.',
     lien: 'En profiter',
 };
 

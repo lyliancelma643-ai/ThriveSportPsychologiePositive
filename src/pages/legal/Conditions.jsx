@@ -36,9 +36,6 @@ const G = PROGRAMMES.groupe;
 const I = PROGRAMMES.individuel;
 const C = PROGRAMMES.complet;
 
-const dateLongue = (iso) =>
-    new Date(`${iso}T12:00:00`).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' });
-
 const Conditions = () => (
     <LegalPage
         title="Conditions d’utilisation et de vente"
@@ -85,8 +82,8 @@ const Conditions = () => (
                 </li>
             </ul>
             <p>
-                Jusqu’au {dateLongue(MAISON.toutGratuitJusquAu)}, tout le contenu est ouvert gratuitement à toutes les
-                familles. L’application est actuellement en bêta : l’accès se fait sur demande.
+                {MAISON.toutGratuit && 'En ce moment, tout le contenu est ouvert gratuitement à toutes les familles. '}
+                L’application est actuellement en bêta : l’accès se fait sur demande.
             </p>
             <p>
                 Les familles inscrites à un programme THRIVE Groupe, Individuel ou Complet ont accès au premium pendant

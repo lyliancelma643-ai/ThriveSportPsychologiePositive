@@ -10,7 +10,7 @@ import Faq from '../components/shared/Faq';
 import FormulaireDemande from '../components/shared/FormulaireDemande';
 import CadreTelephone from '../components/home/CadreTelephone';
 import { PAGE_MAISON } from '../content/textes';
-import { MAISON, formatPrix, decembreGratuitActif } from '../data/offre';
+import { MAISON, formatPrix } from '../data/offre';
 import ecranMaison from '../assets/app/ecran-maison.webp';
 import ecranActivite from '../assets/app/ecran-activite.webp';
 import ecranParcours from '../assets/app/ecran-parcours.webp';
@@ -45,7 +45,6 @@ const ALT = {
 const Maison = () => {
     const P = PAGE_MAISON;
     const beta = MAISON.statut === 'beta';
-    const decembre = decembreGratuitActif();
 
     const schema = {
         '@context': 'https://schema.org',
@@ -84,7 +83,7 @@ const Maison = () => {
                                 </Bouton>
                             )}
                         </div>
-                        {decembre && <p className="mt-4 text-sm font-semibold text-[#8A6A2F]">{P.tarifs.decembre}</p>}
+                        {MAISON.toutGratuit && <p className="mt-4 text-sm font-semibold text-[#8A6A2F]">{P.tarifs.toutGratuit}</p>}
                     </div>
                     <div className="lg:col-span-6 relative flex justify-center min-w-0 overflow-hidden sm:overflow-visible">
                         <div className="relative flex items-end justify-center gap-0 h-[19rem] sm:h-[30rem] w-full max-w-lg">
@@ -153,7 +152,7 @@ const Maison = () => {
                 </div>
                 <div className="mt-8 max-w-3xl mx-auto text-center space-y-2 text-gray-700">
                     <p>{P.tarifs.inclus}</p>
-                    {decembre && <p className="font-semibold text-[#1B263B]">{P.tarifs.decembre}</p>}
+                    {MAISON.toutGratuit && <p className="font-semibold text-[#1B263B]">{P.tarifs.toutGratuit}</p>}
                 </div>
             </Section>
 
