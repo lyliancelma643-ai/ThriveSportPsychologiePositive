@@ -148,3 +148,6 @@ export const formatPrix = (n) => {
         maximumFractionDigits: 2,
     }).format(n) + ' $';
 };
+
+// Prix à la séance, affiché au-dessus du total. LPC art. 224 : le total doit rester plus visible.
+export const parSeance = (total, seances) => `Environ ${formatPrix(Math.round((total / seances) * 100) / 100)} la séance`;

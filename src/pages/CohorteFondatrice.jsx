@@ -10,7 +10,7 @@ import Bouton from '../components/shared/Bouton';
 import FormulaireDemande from '../components/shared/FormulaireDemande';
 import Faq from '../components/shared/Faq';
 import { ACCUEIL, FORMULAIRES } from '../content/textes';
-import { APPEL, ENTREPRISE, GARANTIE, MAISON, PROGRAMMES, formatPrix, prixGroupe, atelierAVenir } from '../data/offre';
+import { APPEL, ENTREPRISE, GARANTIE, MAISON, PROGRAMMES, formatPrix, prixGroupe, atelierAVenir, parSeance } from '../data/offre';
 import photoFondateur from '../assets/lylian-celma.webp';
 import schemaAvantApres from '../assets/cohorte-avant-apres.jpg';
 
@@ -176,9 +176,10 @@ const CohorteFondatrice = () => (
                     <section aria-labelledby="prix-titre" id="prix">
                         <h2 id="prix-titre" className={H2}>Prix et garantie</h2>
                         <div className="mt-5 bg-[#1B263B] text-white rounded-[2rem] p-7 sm:p-9 shadow-xl">
+                            <p className="text-lg text-white/80">{parSeance(PRIX, PROGRAMMES.groupe.seances)}</p>
                             <p className="flex flex-wrap items-baseline gap-x-3">
                                 <span className="text-5xl font-serif font-bold text-[#C5A059]">{formatPrix(PRIX)}</span>
-                                <span className="text-lg text-white/90">plus taxes</span>
+                                <span className="text-lg text-white/90">pour les {PROGRAMMES.groupe.seances} séances, plus taxes</span>
                             </p>
                             <p className="mt-2 text-white/95">
                                 Rien à payer aujourd’hui. {formatPrix(PRIX / 2)} au début de la 1<sup>re</sup> séance, {formatPrix(PRIX / 2)} à la 7<sup>e</sup>, plus taxes.

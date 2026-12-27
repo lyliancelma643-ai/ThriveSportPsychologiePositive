@@ -7,7 +7,7 @@ import CtaAppel from '../shared/CtaAppel';
 import CtaReserver from '../shared/CtaReserver';
 import Faq from '../shared/Faq';
 import { PAGE_PROGRAMMES } from '../../content/textes';
-import { ENTREPRISE, OFFRE_FONDATRICE, NOTE_TAXES, GARANTIE, PAIEMENT_PROGRAMMES, APPEL, formatPrix, prixGroupe } from '../../data/offre';
+import { ENTREPRISE, OFFRE_FONDATRICE, GARANTIE, PAIEMENT_PROGRAMMES, APPEL, formatPrix, prixGroupe, parSeance } from '../../data/offre';
 
 // Titres de blocs ajoutés localement (à reporter dans textes.js).
 const TITRES = {
@@ -81,7 +81,8 @@ const ProgrammePage = ({ programme, page, image, alt, children }) => {
                                 Montréal
                             </li>
                         </ul>
-                        <p className="mt-6 flex flex-wrap items-baseline gap-x-3">
+                        <p className="mt-6 text-lg text-gray-700">{parSeance(prix, programme.seances)}</p>
+                        <p className="flex flex-wrap items-baseline gap-x-3">
                             <span className="text-5xl font-serif font-bold text-[#1B263B]">{formatPrix(prix)}</span>
                             {fondatrice && (
                                 <span className="text-xl text-gray-600 line-through">
@@ -90,7 +91,7 @@ const ProgrammePage = ({ programme, page, image, alt, children }) => {
                                 </span>
                             )}
                         </p>
-                        <p className="mt-1 text-gray-700">{NOTE_TAXES}</p>
+                        <p className="mt-1 text-gray-700">Pour les {programme.seances} séances, plus taxes.</p>
                         <div className="mt-7">
                             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3"><CtaReserver taille="lg" programme={programme.id} className="w-full sm:w-auto" /><CtaAppel taille="lg" variante="secondaire" to={lienAppel} className="w-full sm:w-auto" /></div>
                         </div>
@@ -136,6 +137,7 @@ const ProgrammePage = ({ programme, page, image, alt, children }) => {
             <Section id="prix">
                 <TitreSection titre={TITRES.prix} />
                 <div className="max-w-3xl mx-auto bg-[#1B263B] text-white rounded-[2rem] p-8 sm:p-10 shadow-2xl">
+                    <p className="text-center text-lg text-white/80">{parSeance(prix, programme.seances)}</p>
                     <p className="flex flex-wrap items-baseline justify-center gap-x-3 text-center">
                         <span className="text-5xl sm:text-6xl font-serif font-bold text-[#C5A059]">{formatPrix(prix)}</span>
                         {fondatrice && (
@@ -145,7 +147,7 @@ const ProgrammePage = ({ programme, page, image, alt, children }) => {
                             </span>
                         )}
                     </p>
-                    <p className="mt-2 text-center text-white/90">{NOTE_TAXES}</p>
+                    <p className="mt-2 text-center text-white/90">Pour les {programme.seances} séances, plus taxes.</p>
                     {fondatrice && <p className="mt-5 text-center font-semibold text-[#C5A059]">{OFFRE_FONDATRICE.texte}</p>}
                     <hr className="my-7 border-white/15" />
                     <p className="text-lg leading-relaxed text-white/95">{PAIEMENT_PROGRAMMES}</p>
