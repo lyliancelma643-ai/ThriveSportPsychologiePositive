@@ -1,4 +1,4 @@
-// APERÇU : texte en attente de confirmation, à ne pas mettre en ligne tel quel.
+// Offre de l’app, texte approuvé par Lylian le 27 déc. 2026. Sans prix barré : 14,99 $ n’a jamais été demandé.
 import React from 'react';
 import Bouton from './Bouton';
 import { MAISON, formatPrix } from '../../data/offre';
