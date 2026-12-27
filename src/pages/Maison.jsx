@@ -8,6 +8,7 @@ import CtaMaison from '../components/shared/CtaMaison';
 import CarteOffre from '../components/shared/CarteOffre';
 import Faq from '../components/shared/Faq';
 import FormulaireDemande from '../components/shared/FormulaireDemande';
+import PromoApp from '../components/shared/PromoApp';
 import CadreTelephone from '../components/home/CadreTelephone';
 import { PAGE_MAISON } from '../content/textes';
 import { MAISON, formatPrix } from '../data/offre';
@@ -132,28 +133,10 @@ const Maison = () => {
                 </div>
             </Section>
 
-            {/* Tarifs */}
-            <Section>
-                <TitreSection titre={P.tarifs.titre} />
-                <div className="grid gap-7 md:grid-cols-2 max-w-4xl mx-auto pt-3">
-                    <CarteOffre
-                        nom={P.tarifs.gratuitTitre}
-                        prix={formatPrix(0)}
-                        points={[P.tarifs.gratuitTexte]}
-                        action={<CtaMaison variante="secondaire" className="w-full" />}
-                    />
-                    <CarteOffre
-                        nom={P.tarifs.premiumTitre}
-                        accent
-                        prix={`${formatPrix(MAISON.prixMensuel)} ${LOCAL.prixMois}`}
-                        mention={`ou ${formatPrix(MAISON.prixAnnuel)} ${LOCAL.prixAn}`}
-                        points={[P.tarifs.premiumTexte, P.tarifs.premiumEssai]}
-                    />
-                </div>
-                <div className="mt-8 max-w-3xl mx-auto text-center space-y-2 text-gray-700">
-                    <p>{P.tarifs.inclus}</p>
-                    {MAISON.toutGratuit && <p className="font-semibold text-[#1B263B]">{P.tarifs.toutGratuit}</p>}
-                </div>
+            {/* Tarifs (aperçu promo) */}
+            <Section id="offre">
+                <PromoApp />
+                <p className="mt-8 max-w-3xl mx-auto text-center text-gray-700">{P.tarifs.inclus}</p>
             </Section>
 
             {/* Accès */}

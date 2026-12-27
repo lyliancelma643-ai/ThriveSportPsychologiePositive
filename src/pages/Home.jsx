@@ -1,3 +1,4 @@
+import PromoApp from '../components/shared/PromoApp';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
@@ -170,6 +171,7 @@ const Home = () => {
             {/* Offres */}
             <Section id="offres" fond="gris" conteneurClassName="!max-w-7xl">
                 <TitreSection titre={ACCUEIL.offres.titre} texte={ACCUEIL.offres.texte} />
+                <div className="mb-10"><PromoApp /></div>
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 pt-3">
                     <CarteOffre
                         nom={MAISON.nom}
