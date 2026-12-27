@@ -100,6 +100,7 @@ const Programmes = () => {
                         badge={G.badge}
                         accent
                         prix={prixGroupe()}
+                        seances={G.seances}
                         prixBarre={fondatrice ? G.prix : undefined}
                         mention={PAIEMENT_PROGRAMMES}
                         points={[...pg.concretement.slice(0, 3), pg.recu[1]]}
@@ -109,6 +110,7 @@ const Programmes = () => {
                         nom={I.nom}
                         accroche={I.accroche}
                         prix={I.prix}
+                        seances={I.seances}
                         mention={PAIEMENT_PROGRAMMES}
                         points={[...pi.concretement.slice(0, 3), pi.recu[1]]}
                         action={actionProgramme(I)}

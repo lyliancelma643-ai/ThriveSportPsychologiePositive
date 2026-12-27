@@ -1,12 +1,13 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 import Bouton from './Bouton';
-import { formatPrix } from '../../data/offre';
+import { formatPrix, parSeance } from '../../data/offre';
 
 // Carte d'offre (un programme ou THRIVE Maison).
 //  nom, accroche   titre et sous-titre
 //  prix            nombre (formaté avec formatPrix), 0 → « Gratuit », ou chaîne déjà formatée
 //  prefixePrix     petit texte avant le prix (ex. « Dès »)
+//  seances         nombre de séances → prix à la séance au-dessus, total en grand
 //  prixBarre       ancien prix, affiché barré (ex. PROGRAMMES.groupe.prix pendant l'offre fondatrice)
 //  mention         ligne sous le prix (ex. NOTE_TAXES, « 2 versements égaux »)
 //  points          liste de phrases courtes (avec coche)
@@ -21,6 +22,7 @@ const CarteOffre = ({
     prix,
     prefixePrix,
     prixBarre,
+    seances,
     mention,
     points = [],
     cta,
@@ -49,6 +51,7 @@ const CarteOffre = ({
 
             {prix !== undefined && prix !== null && (
                 <div className="mt-6">
+                    {seances && <p className="text-base text-gray-600">{parSeance(prix, seances)}</p>}
                     <p className="flex flex-wrap items-baseline gap-x-2">
                         {prefixePrix && <span className="text-sm text-gray-500">{prefixePrix}</span>}
                         <span className="text-4xl font-serif font-bold text-[#1B263B]">{fmt(prix)}</span>
@@ -59,6 +62,7 @@ const CarteOffre = ({
                             </span>
                         )}
                     </p>
+                    {seances && <p className="text-base font-semibold text-[#1B263B]">pour les {seances} séances, plus taxes</p>}
                     {mention && <p className="mt-1 text-sm text-gray-600">{mention}</p>}
                 </div>
             )}

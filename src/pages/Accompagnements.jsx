@@ -143,6 +143,7 @@ const Accompagnements = () => {
                         badge={G.badge}
                         accent
                         prix={prixGroupe()}
+                        seances={G.seances}
                         prixBarre={fondatrice ? G.prix : undefined}
                         mention={PAIEMENT_PROGRAMMES}
                         points={PAGES_PROGRAMME.groupe.concretement.slice(0, 3)}
@@ -152,6 +153,7 @@ const Accompagnements = () => {
                         nom={I.nom}
                         accroche={I.accroche}
                         prix={I.prix}
+                        seances={I.seances}
                         mention={PAIEMENT_PROGRAMMES}
                         points={PAGES_PROGRAMME.individuel.concretement.slice(0, 3)}
                         action={action(I)}

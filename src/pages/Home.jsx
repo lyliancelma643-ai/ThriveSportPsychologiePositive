@@ -187,6 +187,7 @@ const Home = () => {
                         badge={G.badge}
                         accent
                         prix={prixGroupe()}
+                        seances={G.seances}
                         prixBarre={fondatrice ? G.prix : undefined}
                         points={[G.resume]}
                         action={<div className="space-y-3"><CtaReserver court programme={G.id} variante="primaire" className="w-full !whitespace-normal !px-4" /><p className="text-center"><Link to={G.path} className="inline-flex items-center gap-1.5 font-semibold text-[#8A6A2F] hover:text-[#1B263B] rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]">{LIBELLE_DETAIL}<ArrowRight size={16} aria-hidden="true" /></Link></p></div>}
@@ -195,6 +196,7 @@ const Home = () => {
                         nom={I.nom}
                         accroche={I.accroche}
                         prix={I.prix}
+                        seances={I.seances}
                         points={[I.resume]}
                         action={<div className="space-y-3"><CtaReserver court programme={I.id} variante="secondaire" className="w-full !whitespace-normal !px-4" /><p className="text-center"><Link to={I.path} className="inline-flex items-center gap-1.5 font-semibold text-[#8A6A2F] hover:text-[#1B263B] rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]">{LIBELLE_DETAIL}<ArrowRight size={16} aria-hidden="true" /></Link></p></div>}
                     />
